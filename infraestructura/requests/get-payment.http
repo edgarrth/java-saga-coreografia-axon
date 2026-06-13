@@ -1,0 +1,3 @@
+### Reemplaza {paymentId} con el id devuelto por el POST
+GET http://localhost:8080/payments/v1/payments/{paymentId}
+Accept: application/json

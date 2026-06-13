@@ -1,0 +1,9 @@
+### Pago rechazado: amount > 1000 dispara compensacion ReleaseFunds + CancelPayment
+POST http://localhost:8080/payments/v1/payments
+Content-Type: application/json
+
+{
+  "customerId": "cus-001",
+  "amount": 1500.00,
+  "currency": "PEN"
+}

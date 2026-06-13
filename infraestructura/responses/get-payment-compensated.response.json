@@ -1,0 +1,12 @@
+{
+  "paymentId": "79f3a610-4555-4203-a5d6-86e384bd4221",
+  "customerId": "cus-001",
+  "amount": 1500.00,
+  "currency": "PEN",
+  "status": "CANCELLED",
+  "reservationId": "res-79f3a610-4555-4203-a5d6-86e384bd4221",
+  "settlementId": null,
+  "failureReason": "Funds released after rejection: Amount exceeds demo fraud threshold",
+  "createdAt": "2026-06-13T20:02:00Z",
+  "updatedAt": "2026-06-13T20:02:04Z"
+}

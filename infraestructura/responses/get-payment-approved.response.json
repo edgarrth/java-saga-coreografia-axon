@@ -1,0 +1,12 @@
+{
+  "paymentId": "0a8be01f-6b69-4f3c-bccc-cf33bbf8cdd6",
+  "customerId": "cus-001",
+  "amount": 250.00,
+  "currency": "PEN",
+  "status": "SETTLED",
+  "reservationId": "res-0a8be01f-6b69-4f3c-bccc-cf33bbf8cdd6",
+  "settlementId": "stl-9ac8a3d0-7b9f-4f7e-a43e-6a4e0cf299d2",
+  "failureReason": null,
+  "createdAt": "2026-06-13T20:00:00Z",
+  "updatedAt": "2026-06-13T20:00:03Z"
+}

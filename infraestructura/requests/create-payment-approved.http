@@ -1,0 +1,9 @@
+### Pago aprobado: amount <= 1000 pasa fraud check
+POST http://localhost:8080/payments/v1/payments
+Content-Type: application/json
+
+{
+  "customerId": "cus-001",
+  "amount": 250.00,
+  "currency": "PEN"
+}
