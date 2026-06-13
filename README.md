@@ -165,11 +165,13 @@ http://localhost:8085
 
 ## Ejecutar el proyecto
 
-Requisitos:
+Tecnologias:
 
 - Java 25
-- Maven 3.9+
-- Docker / Docker Compose
+- Spring Boot 4.1.0
+- Axon Framework 4.13.1
+- PostgreSQL 18 Alpine
+- Apache Kafka 4.1.1
 
 Comandos:
 
@@ -249,10 +251,4 @@ docker exec -it axon-payments-kafka \
 - Las compensaciones son acciones de negocio nuevas, no rollback técnico de base de datos.
 - `payment_view` es un read model; la fuente de verdad son los eventos en `domain_event_entry`.
 
-## Versiones usadas
 
-- Java 25
-- Spring Boot 4.1.0
-- Axon Framework 4.13.1
-- PostgreSQL 18 Alpine
-- Apache Kafka 4.1.1
