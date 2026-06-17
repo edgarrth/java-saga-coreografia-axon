@@ -1,0 +1,3 @@
+### Listar read model de pagos
+GET http://localhost:8080/payments/v1/payments
+Accept: application/json

@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: axon-saga-choreography-poc
+  datasource:
+    url: jdbc:postgresql://localhost:5432/paymentsdb
+    username: payments
+    password: payments
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+
+server:
+  port: 8080
+
+axon:
+  axonserver:
+    enabled: false
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson
+  eventhandling:
+    processors:
+      payment-policy:
+        mode: tracking
+      funds-policy:
+        mode: tracking
+      fraud-policy:
+        mode: tracking
+      settlement-policy:
+        mode: tracking
+      payment-projection:
+        mode: tracking
+      kafka-domain-event-publisher:
+        mode: tracking
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
