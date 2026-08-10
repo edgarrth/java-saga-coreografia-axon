@@ -2,6 +2,7 @@ package com.edgarrt.poc.payments.domain.aggregate;
 
 import com.edgarrt.poc.payments.application.command.ReleaseFundsCommand;
 import com.edgarrt.poc.payments.application.command.ReserveFundsCommand;
+import com.edgarrt.poc.payments.domain.exception.InsufficientFundsException;
 import com.edgarrt.poc.payments.domain.event.FundsReleasedEvent;
 import com.edgarrt.poc.payments.domain.event.FundsReservedEvent;
 import com.edgarrt.poc.payments.domain.model.FundsStatus;
@@ -24,8 +25,11 @@ public class FundsReservationAggregate {
 
     @CommandHandler
     public FundsReservationAggregate(ReserveFundsCommand command) {
+        if (command.amount() == null || command.amount().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Reservation amount must be positive");
+        }
         if (command.amount().compareTo(new BigDecimal("5000")) > 0) {
-            throw new IllegalStateException("Insufficient available balance for demo customer");
+            throw new InsufficientFundsException("Insufficient available balance for demo customer");
         }
         AggregateLifecycle.apply(new FundsReservedEvent(
                 command.reservationId(), command.paymentId(), command.customerId(), command.amount(), command.currency()));
@@ -34,6 +38,9 @@ public class FundsReservationAggregate {
     @CommandHandler
     public void handle(ReleaseFundsCommand command) {
         if (status == FundsStatus.RELEASED) return;
+        if (status != FundsStatus.RESERVED) {
+            throw new IllegalStateException("Funds can only be released from RESERVED. Current status: " + status);
+        }
         AggregateLifecycle.apply(new FundsReleasedEvent(command.reservationId(), command.paymentId(), command.reason()));
     }
 

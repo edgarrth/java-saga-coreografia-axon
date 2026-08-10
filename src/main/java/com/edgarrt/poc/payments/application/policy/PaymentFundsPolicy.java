@@ -16,6 +16,6 @@ public class PaymentFundsPolicy {
 
     @EventHandler
     public void on(FundsReservedEvent event) {
-        commandGateway.send(new MarkFundsReservedCommand(event.paymentId(), event.reservationId()));
+        commandGateway.sendAndWait(new MarkFundsReservedCommand(event.paymentId(), event.reservationId()));
     }
 }

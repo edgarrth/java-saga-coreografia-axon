@@ -2,9 +2,9 @@ spring:
   application:
     name: axon-saga-choreography-poc
   datasource:
-    url: jdbc:postgresql://localhost:5432/paymentsdb
-    username: payments
-    password: payments
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/paymentsdb}
+    username: ${DB_USERNAME:payments}
+    password: ${DB_PASSWORD:payments}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -14,12 +14,19 @@ spring:
       hibernate:
         format_sql: true
   kafka:
-    bootstrap-servers: localhost:9092
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      acks: all
       properties:
+        enable.idempotence: true
         spring.json.add.type.headers: false
+
+app:
+  kafka:
+    domain-events:
+      enabled: ${KAFKA_DOMAIN_EVENTS_ENABLED:true}
 
 server:
   port: 8080
@@ -28,9 +35,12 @@ axon:
   axonserver:
     enabled: false
   serializer:
-    general: jackson
-    events: jackson
-    messages: jackson
+    # Spring Boot 4 uses Jackson 3 (tools.jackson.*). Axon 4.13 supports
+    # Jackson 3 explicitly; using "jackson" here selects the Jackson 2
+    # serializer (com.fasterxml.jackson.databind.ObjectMapper) and breaks startup.
+    general: jackson3
+    events: jackson3
+    messages: jackson3
   eventhandling:
     processors:
       payment-policy:
@@ -40,6 +50,8 @@ axon:
       fraud-policy:
         mode: tracking
       settlement-policy:
+        mode: tracking
+      compensation-policy:
         mode: tracking
       payment-projection:
         mode: tracking

@@ -27,6 +27,8 @@ public class PaymentProjection {
     @EventHandler
     public void on(PaymentFundsReservedEvent event) { repository.findById(event.paymentId()).ifPresent(v -> { v.markFundsReserved(event.reservationId()); repository.save(v); }); }
     @EventHandler
+    public void on(FundsReleasedEvent event) { repository.findById(event.paymentId()).ifPresent(v -> { v.markFundsReleased(event.reason()); repository.save(v); }); }
+    @EventHandler
     public void on(FraudApprovedEvent event) { repository.findById(event.paymentId()).ifPresent(v -> { v.markFraudApproved(); repository.save(v); }); }
     @EventHandler
     public void on(FraudRejectedEvent event) { repository.findById(event.paymentId()).ifPresent(v -> { v.markFraudRejected(event.reason()); repository.save(v); }); }
@@ -38,7 +40,9 @@ public class PaymentProjection {
     public void on(PaymentFailedEvent event) { repository.findById(event.paymentId()).ifPresent(v -> { v.markFailed(event.reason()); repository.save(v); }); }
 
     @QueryHandler
-    public PaymentView handle(GetPaymentByIdQuery query) { return repository.findById(query.paymentId()).orElseThrow(); }
+    public List<PaymentView> handle(GetPaymentByIdQuery query) {
+        return repository.findById(query.paymentId()).map(List::of).orElseGet(List::of);
+    }
 
     @QueryHandler
     public List<PaymentView> handle(FindPaymentsQuery query) { return repository.findAll(); }

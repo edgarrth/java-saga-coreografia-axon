@@ -18,11 +18,11 @@ public class CompensationPolicy {
 
     @EventHandler
     public void on(FraudRejectedEvent event) {
-        commandGateway.send(new ReleaseFundsCommand(event.reservationId(), event.paymentId(), event.reason()));
+        commandGateway.sendAndWait(new ReleaseFundsCommand(event.reservationId(), event.paymentId(), event.reason()));
     }
 
     @EventHandler
     public void on(FundsReleasedEvent event) {
-        commandGateway.send(new CancelPaymentCommand(event.paymentId(), "Funds released after rejection: " + event.reason()));
+        commandGateway.sendAndWait(new CancelPaymentCommand(event.paymentId(), "Funds released after rejection: " + event.reason()));
     }
 }

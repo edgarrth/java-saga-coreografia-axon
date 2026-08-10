@@ -34,6 +34,7 @@ public class PaymentView {
     }
 
     public void markFundsReserved(String reservationId) { this.reservationId = reservationId; this.status = PaymentStatus.FUNDS_RESERVED; touch(); }
+    public void markFundsReleased(String reason) { this.status = PaymentStatus.FUNDS_RELEASED; this.failureReason = reason; touch(); }
     public void markFraudApproved() { this.status = PaymentStatus.FRAUD_APPROVED; touch(); }
     public void markFraudRejected(String reason) { this.status = PaymentStatus.FRAUD_REJECTED; this.failureReason = reason; touch(); }
     public void markSettled(String settlementId) { this.status = PaymentStatus.SETTLED; this.settlementId = settlementId; touch(); }

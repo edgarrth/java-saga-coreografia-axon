@@ -20,9 +20,9 @@ public class FraudPolicy {
     @EventHandler
     public void on(PaymentFundsReservedEvent event) {
         if (event.amount().compareTo(new BigDecimal("1000")) <= 0) {
-            commandGateway.send(new MarkFraudApprovedCommand(event.paymentId(), event.reservationId(), "LOW_RISK"));
+            commandGateway.sendAndWait(new MarkFraudApprovedCommand(event.paymentId(), event.reservationId(), "LOW_RISK"));
         } else {
-            commandGateway.send(new MarkFraudRejectedCommand(event.paymentId(), event.reservationId(), "Amount exceeds demo fraud threshold"));
+            commandGateway.sendAndWait(new MarkFraudRejectedCommand(event.paymentId(), event.reservationId(), "Amount exceeds demo fraud threshold"));
         }
     }
 }

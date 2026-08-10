@@ -19,6 +19,6 @@ public class SettlementPolicy {
     @EventHandler
     public void on(FraudApprovedEvent event) {
         String settlementId = "stl-" + UUID.randomUUID();
-        commandGateway.send(new MarkPaymentSettledCommand(event.paymentId(), settlementId));
+        commandGateway.sendAndWait(new MarkPaymentSettledCommand(event.paymentId(), settlementId));
     }
 }

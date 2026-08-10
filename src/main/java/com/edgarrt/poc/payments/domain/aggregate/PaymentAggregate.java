@@ -28,6 +28,12 @@ public class PaymentAggregate {
         if (command.amount() == null || command.amount().compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Payment amount must be positive");
         }
+        if (command.customerId() == null || command.customerId().isBlank()) {
+            throw new IllegalArgumentException("Customer id is required");
+        }
+        if (command.currency() == null || command.currency().isBlank()) {
+            throw new IllegalArgumentException("Currency is required");
+        }
         AggregateLifecycle.apply(new PaymentCreatedEvent(
                 command.paymentId(), command.customerId(), command.amount(), command.currency()));
     }
@@ -58,6 +64,7 @@ public class PaymentAggregate {
 
     @CommandHandler
     public void handle(CancelPaymentCommand command) {
+        if (status == PaymentStatus.CANCELLED) return;
         if (status == PaymentStatus.SETTLED) {
             throw new IllegalStateException("Settled payments require a refund/reversal flow, not cancellation");
         }
@@ -66,6 +73,7 @@ public class PaymentAggregate {
 
     @CommandHandler
     public void handle(FailPaymentCommand command) {
+        if (status == PaymentStatus.FAILED) return;
         if (status == PaymentStatus.SETTLED) {
             throw new IllegalStateException("A settled payment cannot be failed");
         }

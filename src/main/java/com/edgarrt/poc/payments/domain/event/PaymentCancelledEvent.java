@@ -1,5 +1,3 @@
 package com.edgarrt.poc.payments.domain.event;
 
-import java.math.BigDecimal;
-
-public record PaymentCancelledEvent(String paymentId, String reason) {}
+public record PaymentCancelledEvent(String paymentId, String reason) implements PaymentDomainEvent {}
