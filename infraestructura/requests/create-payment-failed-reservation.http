@@ -1,0 +1,9 @@
+### Reserva fallida: amount > 5000 genera PaymentFailedEvent
+POST http://localhost:8080/payments/v1/payments
+Content-Type: application/json
+
+{
+  "customerId": "cus-001",
+  "amount": 5500.00,
+  "currency": "PEN"
+}

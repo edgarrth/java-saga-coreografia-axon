@@ -1,0 +1,12 @@
+{
+  "paymentId": "<paymentId>",
+  "customerId": "cus-001",
+  "amount": 5500.00,
+  "currency": "PEN",
+  "status": "FAILED",
+  "reservationId": null,
+  "settlementId": null,
+  "failureReason": "Funds reservation failed: Insufficient available balance for demo customer",
+  "createdAt": "<timestamp>",
+  "updatedAt": "<timestamp>"
+}

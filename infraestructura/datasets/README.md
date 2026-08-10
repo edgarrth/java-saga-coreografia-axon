@@ -27,9 +27,17 @@ Al levantar Docker Compose, PostgreSQL ejecuta automáticamente los scripts mont
 Comando:
 
 ```bash
-docker compose -f infraestructura/docker-compose.yml up -d
+docker compose -f infraestructura/docker-compose.yml up -d --wait
 ```
 
 ## Nota
 
 Los eventos de Axon (`domain_event_entry`, `snapshot_event_entry`, `token_entry`, etc.) y el read model `payment_view` se crean automáticamente al iniciar la aplicación por `spring.jpa.hibernate.ddl-auto=update`.
+
+## Alcance del dataset
+
+La tabla es únicamente **referencial** para la PoC. El `FundsReservationAggregate` no consulta
+esta tabla: para mantener el ejemplo centrado en event sourcing/coreografía, simula saldo
+insuficiente con la regla determinística `amount > 5000`. En una implementación real, la
+disponibilidad de fondos provendría del bounded context/servicio responsable de cuentas o saldo,
+no del read model de pagos.
